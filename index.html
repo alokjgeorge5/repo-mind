@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENSO: Art of Code</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;family=JetBrains+Mono:wght@200;300&amp;family=Cinzel:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add Mermaid.js for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "violet-glow": "#a78bfa",
+              "background-dark": "#030303",
+              "glass-border": "rgba(255, 255, 255, 0.08)",
+              "glass-surface": "rgba(255, 255, 255, 0.02)",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Cinzel", "serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            animation: {
+              float: 'float 30s infinite ease-in-out',
+              'float-reverse': 'floatReverse 35s infinite ease-in-out',
+              'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 1.2s ease-out forwards',
+              'shimmer': 'shimmer 2s infinite linear',
+            },
+            keyframes: {
+              float: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.05)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              floatReverse: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(-30px, 40px) scale(1.05)' },
+                '66%': { transform: 'translate(20px, -20px) scale(0.95)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              pulseGlow: {
+                '0%, 100%': { opacity: '0.2', transform: 'scale(1)' },
+                '50%': { opacity: '0.4', transform: 'scale(1.02)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              shimmer: {
+                '0%': { transform: 'translateX(-100%) skewX(-12deg)' },
+                '100%': { transform: 'translateX(200%) skewX(-12deg)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #030303;
+        background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #030303 60%);
+      }
+      .glass-card {
+        background: rgba(20, 20, 25, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.015);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      
+      /* Mermaid Overrides */
+      .mermaid svg {
+        font-family: 'JetBrains Mono', monospace !important;
+        max-width: 100%;
+        background-color: transparent !important;
+      }
+      
+      /* Elegant Selection */
+      ::selection {
+        background: rgba(167, 139, 250, 0.2);
+        color: white;
+      }
+      
+      /* Hide scrollbar mostly */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react-markdown": "https://esm.sh/react-markdown@9.0.1?deps=react@18.2.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.294.0?deps=react@18.2.0",
+    "framer-motion": "https://esm.sh/framer-motion@10.16.4?deps=react@18.2.0",
+    "reactflow": "https://esm.sh/reactflow@^11.11.4",
+    "react-force-graph-3d": "https://esm.sh/react-force-graph-3d@^1.29.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-gray-300 font-sans antialiased h-screen w-full overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        // Initialize mermaid with a "Hand Drawn" look for that artsy feel
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.mermaid) {
+                mermaid.initialize({ 
+                    startOnLoad: false, 
+                    look: 'handDrawn',
+                    theme: 'base',
+                    flowchart: {
+                        curve: 'basis',
+                        padding: 30
+                    },
+                    themeVariables: {
+                        primaryColor: '#18181b', 
+                        primaryTextColor: '#e4e4e7',
+                        primaryBorderColor: '#a78bfa',
+                        lineColor: '#52525b',
+                        secondaryColor: '#18181b',
+                        tertiaryColor: '#18181b',
+                        fontFamily: 'JetBrains Mono',
+                        background: 'transparent'
+                    }
+                });
+            }
+        });
+    </script>
+  </body>
+</html>
